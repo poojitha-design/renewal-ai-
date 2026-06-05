@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXT-GEN – Renewal Flow + AI Workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Poppins',sans-serif;background:#f0f0eb;color:#16303d;font-size:14px;display:flex;flex-direction:column;}
+
+/* HEADER */
+.hdr{background:#16303d;height:56px;display:flex;align-items:center;padding:0 32px;flex-shrink:0;z-index:300;position:relative;}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;font-size:20px;font-weight:700;margin-right:32px;cursor:pointer;}
+.logo-icon{width:28px;height:28px;background:#2ed88e;border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.nav{display:flex;align-items:center;gap:2px;flex:1;}
+.nav-item{color:#dce0e2;font-size:14px;padding:0 14px;height:56px;display:flex;align-items:center;cursor:pointer;border-bottom:2px solid transparent;gap:5px;white-space:nowrap;}
+.nav-item:hover,.nav-item.active{color:#fff;border-bottom-color:#2ed88e;}
+.nav-item.active{font-weight:600;}
+.dropdown-wrap{position:relative;}
+.dd-menu{display:none;position:absolute;top:56px;left:0;background:#16303d;border:1px solid #2a4a58;border-radius:8px;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:400;overflow:hidden;}
+.dropdown-wrap:hover .dd-menu{display:block;}
+.dd-item{padding:10px 16px;color:#dce0e2;cursor:pointer;font-size:13px;}
+.dd-item:hover{background:#1e4057;color:#fff;}
+.dd-item.active{background:#1e4057;color:#2ed88e;font-weight:600;}
+.hdr-right{display:flex;align-items:center;gap:12px;margin-left:auto;}
+.hdr-icon{color:#dce0e2;cursor:pointer;position:relative;}
+.notif{position:absolute;top:-4px;right:-4px;background:#f24456;color:#fff;font-size:8px;font-weight:700;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.lang{color:#dce0e2;font-size:13px;cursor:pointer;}
+.avatar{width:28px;height:28px;border-radius:50%;background:#2ed88e;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#16303d;}
+
+/* AI TOGGLE BUTTON in header */
+.ai-hdr-btn{display:flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:20px;background:rgba(46,216,142,0.15);border:1px solid rgba(46,216,142,0.35);color:#2ed88e;font-size:12px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .15s;white-space:nowrap;}
+.ai-hdr-btn:hover{background:rgba(46,216,142,0.25);}
+.ai-hdr-btn.on{background:#2ed88e;color:#16303d;}
+.ai-pulse{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* SCREENS */
+.screen{display:none !important;flex:1;flex-direction:column;overflow:hidden;}
+.screen.active{display:flex !important;}
+
+/* BREADCRUMB */
+.bc{background:#fff;padding:10px 32px;border-bottom:1px solid #e9e9e9;display:flex;align-items:center;gap:6px;font-size:13px;flex-shrink:0;}
+.bc a{color:#3451a3;text-decoration:none;cursor:pointer;}
+.bc a:hover{text-decoration:underline;}
+.bc .sep{color:#b9c1c5;}
+.bc .cur{color:#16303d;font-weight:500;}
+
+/* LISTING */
+.listing-body{flex:1;overflow-y:auto;padding:24px 32px;}
+.pg-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;}
+.pg-title{font-size:22px;font-weight:700;color:#231f20;}
+.pg-sub{font-size:13px;color:#7b959c;margin-top:3px;}
+.stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px;}
+.stat{border-radius:12px;border:1px solid #b9c1c5;padding:20px 24px;}
+.stat .n{font-size:36px;font-weight:300;color:#231f20;line-height:1.1;}
+.stat .l{font-size:14px;font-weight:600;color:#231f20;margin-top:6px;}
+.s-blue{background:rgba(160,199,254,.25);}
+.s-yellow{background:rgba(255,204,61,.35);}
+.s-white{background:#fff;}
+.s-green{background:rgb(212,255,239);}
+.s-pink{background:rgba(242,68,86,.15);}
+.card{background:#fff;border-radius:12px;border:1px solid #e9e9e9;overflow:hidden;margin-bottom:20px;}
+.card-hd{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f0f0;}
+.card-title{font-size:15px;font-weight:700;color:#231f20;display:flex;align-items:center;gap:8px;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;border:none;transition:all .15s;}
+.btn-primary{background:#16303d;color:#fff;}
+.btn-primary:hover{background:#1e4057;}
+.btn-green{background:#2ed88e;color:#16303d;}
+.btn-green:hover{background:#25c07d;}
+.btn-outline{background:#fff;color:#16303d;border:1.5px solid #c5c5c5;}
+.btn-outline:hover{border-color:#16303d;}
+.btn-danger{background:#fff;color:#f24456;border:1.5px solid #f24456;}
+.btn-danger:hover{background:#fff0f1;}
+.btn-sm{padding:5px 12px;font-size:12px;border-radius:6px;}
+
+/* TABLE */
+.tbl-wrap{border:1px solid #c6cbd1;border-radius:10px;overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:#e8eaec;}
+thead th{padding:9px 16px;font-size:12px;font-weight:500;color:#16303d;text-align:left;white-space:nowrap;}
+tbody tr{border-bottom:1px solid #e9edf2;transition:background .12s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#f8fffe;}
+tbody td{padding:10px 16px;font-size:13px;color:#231f20;vertical-align:middle;}
+.lnk{color:#3451a3;cursor:pointer;text-decoration:underline;}
+.lnk:hover{color:#1e2f7a;}
+.chk{width:14px;height:14px;border:1px solid #c5c5c5;border-radius:3px;cursor:pointer;}
+
+/* SEARCH/FILTER */
+.search-row{display:flex;gap:6px;margin-bottom:10px;}
+.si{flex:1;border:1px solid #e9e9e9;border-radius:8px;padding:7px 12px 7px 32px;font-size:13px;font-family:'Poppins',sans-serif;color:#231f20;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237b959c' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 10px center;}
+.si:focus{outline:none;border-color:#2ed88e;}
+.sb{background:#e8eaec;border:1px solid #e9e9e9;border-radius:8px;padding:7px 14px;font-size:13px;font-family:'Poppins',sans-serif;color:#16303d;cursor:pointer;}
+.filter-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.filter-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#eafbf4;border:1px solid #2ed88e;border-radius:36px;padding:3px 10px;font-size:11px;color:#16303d;}
+.chip-x{cursor:pointer;color:#7b959c;font-size:12px;}
+.cl-all{font-size:12px;color:#184145;cursor:pointer;padding:4px 8px;border-radius:4px;}
+.cl-all:hover{background:#f0f0f0;}
+.filter-r{display:flex;align-items:center;gap:4px;}
+.tb-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:4px;font-size:12px;font-weight:500;font-family:'Poppins',sans-serif;color:#16303d;background:transparent;border:none;cursor:pointer;}
+.tb-btn:hover{background:#f0f0f0;}
+
+/* PAGINATION */
+.pag{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid #e9e9e9;background:#fff;font-size:12px;color:#7b959c;}
+.pag-btns{display:flex;align-items:center;gap:4px;}
+.pb{width:26px;height:26px;border-radius:4px;border:1px solid #e9e9e9;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:#16303d;}
+.pb:hover{background:#f0f0f0;}
+.pb.act{background:#2ed88e;border-color:#2ed88e;color:#16303d;font-weight:700;}
+.pb:disabled{opacity:.4;cursor:not-allowed;}
+.rsel select{border:1px solid #e9e9e9;border-radius:4px;padding:3px 6px;font-size:12px;font-family:'Poppins',sans-serif;color:#16303d;background:#fff;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;}
+.b-pending{background:#fff3cd;color:#856404;}.b-pending::before{background:#ffc107;}
+.b-progress{background:#cce5ff;color:#004085;}.b-progress::before{background:#007bff;}
+.b-validated{background:#d4edda;color:#155724;}.b-validated::before{background:#28a745;}
+.b-notice{background:#e2d9f3;color:#4a0e8f;}.b-notice::before{background:#7c3aed;}
+.b-renewed{background:#d4ffee;color:#0a5c3a;}.b-renewed::before{background:#2ed88e;}
+.b-rejected{background:#ffe0e3;color:#891523;}.b-rejected::before{background:#f24456;}
+.b-completed{background:#d4ffee;color:#0a5c3a;}.b-completed::before{background:#2ed88e;}
+.b-awaiting{background:#f0f0f0;color:#555;}.b-awaiting::before{background:#aaa;}
+
+/* WIZARD LAYOUT */
+.wizard{flex:1;display:flex;overflow:hidden;}
+.wiz-sidebar{width:230px;flex-shrink:0;background:#fff;border-right:1px solid #e9e9e9;overflow-y:auto;display:flex;flex-direction:column;}
+.wiz-sidebar-top{padding:16px 20px;border-bottom:1px solid #f0f0f0;}
+.batch-id{font-size:13px;font-weight:700;color:#231f20;}
+.batch-meta{font-size:11px;color:#7b959c;margin-top:2px;}
+.steps{flex:1;padding:8px 0;}
+.step{display:flex;align-items:center;gap:12px;padding:13px 20px;cursor:pointer;transition:background .15s;border-right:3px solid transparent;}
+.step:hover{background:#f8fffe;}
+.step.active{background:#eafbf4;border-right-color:#2ed88e;}
+.snum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.snum.done{background:#2ed88e;color:#16303d;}
+.snum.cur{background:#16303d;color:#fff;}
+.snum.todo{background:#e8eaec;color:#7b959c;}
+.slabel{font-size:13px;font-weight:500;color:#231f20;line-height:1.3;}
+.step:not(.active):not(.done-step) .slabel{color:#7b959c;}
+.step.done-step .slabel{color:#16303d;}
+
+/* AI button in sidebar */
+.ai-sidebar-btn{margin:12px 16px;display:flex;align-items:center;justify-content:center;gap:7px;height:36px;border-radius:8px;background:linear-gradient(135deg,#16303d,#1e4a38);border:1px solid rgba(46,216,142,0.3);color:#2ed88e;font-size:12px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .15s;}
+.ai-sidebar-btn:hover{background:linear-gradient(135deg,#1e4057,#25603f);border-color:#2ed88e;}
+.ai-sidebar-btn.on{background:#2ed88e;color:#16303d;border-color:#2ed88e;}
+
+.wiz-main{flex:1;display:flex;flex-direction:column;overflow:hidden;transition:all .3s;}
+.wiz-content{flex:1;overflow-y:auto;padding:24px 28px;}
+.wiz-footer{flex-shrink:0;background:#fff;border-top:1px solid #e9e9e9;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;}
+
+/* STEP PANELS */
+.step-panel{display:none;}
+.step-panel.active{display:block;}
+.panel-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.panel-title{font-size:17px;font-weight:700;color:#231f20;}
+.panel-sub{font-size:12px;color:#7b959c;margin-top:2px;}
+
+/* FORMS */
+.fs{background:#fff;border:1px solid #e9e9e9;border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.fs-hd{padding:14px 20px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #f5f5f5;}
+.fs-title{font-size:14px;font-weight:700;color:#231f20;}
+.fs-body{padding:20px;}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;}
+.fg2{grid-template-columns:repeat(2,1fr);}
+.fgrp{display:flex;flex-direction:column;gap:5px;}
+.fgrp.full{grid-column:1/-1;}
+label{font-size:12px;font-weight:500;color:#16303d;}
+label .r{color:#f24456;margin-left:2px;}
+.fi,.fsel,.fta{border:1px solid #e9e9e9;border-radius:8px;padding:8px 12px;font-size:13px;font-family:'Poppins',sans-serif;color:#231f20;background:#fff;width:100%;transition:border .15s;}
+.fi:focus,.fsel:focus,.fta:focus{outline:none;border-color:#2ed88e;}
+.fi:disabled,.fsel:disabled{background:#f5f5f5;color:#7b959c;cursor:not-allowed;}
+.fta{resize:vertical;min-height:80px;}
+
+/* SUMMARY STRIP */
+.sum-strip{display:flex;align-items:center;background:#fff;border:1px solid #e9e9e9;border-radius:12px;padding:0;margin-bottom:20px;overflow:hidden;}
+.sum-item{padding:14px 20px;flex:1;border-right:1px solid #e9e9e9;}
+.sum-item:last-child{border-right:none;}
+.sum-item .sl{font-size:10px;color:#7b959c;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.sum-item .sv{font-size:15px;font-weight:700;color:#231f20;}
+
+/* RESULT CARDS */
+.res-card{background:#fff;border:1px solid #e9e9e9;border-radius:12px;padding:20px;margin-bottom:12px;display:flex;align-items:center;gap:16px;}
+.res-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+.res-icon.green{background:#d4ffee;}
+.res-icon.yellow{background:rgba(255,204,61,.25);}
+.res-icon.red{background:#ffe0e3;}
+.res-val{font-size:20px;font-weight:700;}
+
+/* PROGRESS */
+.prog-wrap{background:#e8eaec;border-radius:8px;height:8px;overflow:hidden;margin-bottom:6px;}
+.prog-bar{height:100%;border-radius:8px;background:#2ed88e;transition:width .5s;}
+
+/* TABS */
+.tabs{display:flex;gap:2px;border-bottom:1px solid #e9e9e9;margin-bottom:18px;}
+.tab{padding:8px 14px;font-size:13px;font-weight:500;color:#7b959c;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:5px;}
+.tab:hover{color:#16303d;}
+.tab.active{color:#16303d;border-bottom-color:#2ed88e;font-weight:600;}
+.tab-dot{width:6px;height:6px;border-radius:50%;background:#f24456;}
+.tc{display:none;}
+.tc.active{display:block;}
+
+/* INFO/WARN BOXES */
+.info-box{background:#eafbf4;border:1px solid #2ed88e;border-radius:8px;padding:12px 16px;font-size:13px;color:#0a5c3a;margin-bottom:16px;display:flex;gap:8px;align-items:flex-start;}
+.warn{background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:12px 16px;font-size:13px;color:#856404;margin-bottom:16px;display:flex;gap:8px;align-items:flex-start;}
+
+/* NOTICE */
+.notice-box{background:#fff;border:1px solid #e9e9e9;border-radius:12px;padding:28px 32px;}
+.n-logo{font-size:17px;font-weight:700;color:#16303d;margin-bottom:3px;}
+.n-date{font-size:12px;color:#7b959c;margin-bottom:18px;}
+.n-to{font-size:13px;color:#231f20;line-height:1.6;margin-bottom:14px;}
+.n-body{font-size:13px;color:#231f20;line-height:1.75;margin-bottom:16px;}
+.n-tbl{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:13px;}
+.n-tbl th{background:#e8eaec;padding:8px 12px;text-align:left;font-weight:600;font-size:12px;}
+.n-tbl td{padding:8px 12px;border-bottom:1px solid #f0f0f0;}
+.n-sig{font-size:13px;color:#231f20;margin-top:16px;}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;align-items:center;justify-content:center;}
+.overlay.open{display:flex;}
+.modal{background:#fff;border-radius:16px;width:480px;max-width:95vw;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+.m-hd{padding:18px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f0f0;}
+.m-title{font-size:16px;font-weight:700;color:#231f20;}
+.m-close{background:none;border:none;font-size:20px;cursor:pointer;color:#7b959c;line-height:1;}
+.m-close:hover{color:#231f20;}
+.m-body{padding:24px;}
+.m-ft{padding:16px 24px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #f0f0f0;}
+
+/* ══════════════════════════════════════════
+   AI WORKSPACE PANEL
+══════════════════════════════════════════ */
+.ai-panel{
+  position:fixed; top:56px; right:0; bottom:24px;
+  width:400px; background:#fff;
+  border-left:1px solid #e9e9e9;
+  box-shadow:-4px 0 24px rgba(22,48,61,.1);
+  display:flex; flex-direction:column;
+  z-index:250;
+  transform:translateX(100%);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  font-family:'Inter',sans-serif;
+}
+.ai-panel.open{transform:translateX(0);}
+
+/* AI Panel Header */
+.ai-panel-hdr{
+  background:#16303d; padding:12px 16px;
+  display:flex; align-items:center; gap:10px; flex-shrink:0;
+  border-bottom:2px solid #2ed88e;
+}
+.ai-panel-avatar{
+  width:30px;height:30px;border-radius:6px;background:#2ed88e;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ai-panel-avatar svg{width:16px;height:16px;}
+.ai-panel-title{font-size:13px;font-weight:700;color:#fff;letter-spacing:-.2px;}
+.ai-panel-sub{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px;}
+.ai-live{display:flex;align-items:center;gap:4px;margin-left:auto;font-size:10px;font-weight:600;color:#2ed88e;background:rgba(46,216,142,.12);border:1px solid rgba(46,216,142,.25);padding:3px 8px;border-radius:20px;}
+.ai-live-dot{width:5px;height:5px;border-radius:50%;background:#2ed88e;animation:pulse 2s infinite;}
+.ai-close-btn{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.5);margin-left:6px;line-height:1;font-size:18px;}
+.ai-close-btn:hover{color:#fff;}
+
+/* Context step indicator */
+.ai-ctx-bar{
+  padding:8px 14px; background:#f8fffe;
+  border-bottom:1px solid #e9e9e9;
+  font-size:11px; font-weight:600; color:#0a5c3a;
+  display:flex; align-items:center; gap:6px; flex-shrink:0;
+}
+.ai-ctx-dot{width:6px;height:6px;border-radius:50%;background:#2ed88e;flex-shrink:0;}
+
+/* Suggestions strip */
+.ai-suggestions{
+  padding:10px 12px; border-bottom:1px solid #f0f0f0;
+  display:flex; flex-direction:column; gap:5px; flex-shrink:0;
+}
+.ai-sug-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#b9c1c5;margin-bottom:2px;}
+.ai-sug{
+  display:flex;align-items:flex-start;gap:6px;
+  padding:7px 10px;border-radius:8px;background:#f8f9fa;
+  border:1px solid #e9e9e9;cursor:pointer;font-size:12px;
+  color:#16303d;line-height:1.4;transition:all .15s;
+}
+.ai-sug:hover{border-color:#2ed88e;background:#eafbf4;color:#0a5c3a;}
+.ai-sug-arrow{color:#2ed88e;flex-shrink:0;font-size:11px;margin-top:1px;}
+
+/* Conversation */
+.ai-convo{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#dce0e2;border-radius:3px;}
+
+/* User bubble */
+.ai-msg-user{display:flex;justify-content:flex-end;}
+.ai-msg-user .bubble{
+  background:#16303d;color:#fff;
+  border-radius:12px 12px 2px 12px;
+  padding:9px 13px;max-width:280px;
+  font-size:12.5px;line-height:1.5;
+}
+
+/* AI bubble */
+.ai-msg-ai{display:flex;gap:8px;align-items:flex-start;}
+.ai-av{
+  width:26px;height:26px;border-radius:6px;flex-shrink:0;
+  background:#16303d;display:flex;align-items:center;justify-content:center;
+  margin-top:2px;border:1.5px solid #2ed88e;
+}
+.ai-av svg{width:13px;height:13px;}
+.ai-bubble-wrap{background:#fff;border:1px solid #e9e9e9;border-radius:2px 12px 12px 12px;padding:12px 14px;max-width:320px;font-size:12.5px;line-height:1.55;box-shadow:0 1px 3px rgba(22,48,61,.06);}
+.ai-tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#0a5c3a;background:#eafbf4;border:1px solid #b3eed6;padding:2px 7px;border-radius:20px;margin-bottom:8px;}
+.ai-tag-dot{width:4px;height:4px;border-radius:50%;background:#2ed88e;animation:pulse 1.5s infinite;}
+
+/* Typing */
+.typing-dots{display:flex;gap:4px;align-items:center;padding:2px 0;}
+.typing-dot{width:5px;height:5px;border-radius:50%;background:#2ed88e;opacity:.4;animation:blink 1.2s infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* Metric mini cards */
+.mini-metrics{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;}
+.mini-metric{flex:1;min-width:70px;background:#f8f9fa;border:1px solid #e9e9e9;border-radius:8px;padding:8px 10px;}
+.mm-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:#7b959c;margin-bottom:2px;}
+.mm-val{font-size:16px;font-weight:700;color:#231f20;line-height:1;}
+.mm-delta{font-size:10px;font-weight:500;margin-top:2px;}
+.delta-up{color:#28a745;}
+.delta-dn{color:#f24456;}
+.delta-mid{color:#856404;}
+
+/* Mini table */
+.mini-tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:11.5px;}
+.mini-tbl th{padding:6px 8px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:#7b959c;background:#f0f0eb;border-bottom:1px solid #e9e9e9;}
+.mini-tbl td{padding:7px 8px;border-bottom:1px solid #f5f5f5;color:#231f20;}
+.mini-tbl tbody tr:last-child td{border-bottom:none;}
+.mini-tbl tbody tr:hover td{background:#f8fffe;}
+.val-ok{color:#28a745;font-weight:600;}
+.val-warn{color:#856404;font-weight:600;}
+.val-bad{color:#f24456;font-weight:600;}
+
+/* Confidence */
+.conf-row{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid #f0f0f0;}
+.conf-lbl{font-size:10px;color:#7b959c;flex-shrink:0;}
+.conf-track{height:3px;border-radius:2px;background:#e9e9e9;flex:1;max-width:80px;overflow:hidden;}
+.conf-fill{height:100%;border-radius:2px;background:#2ed88e;}
+.conf-pct{font-size:10px;font-weight:700;color:#0a5c3a;}
+
+/* Source tags */
+.src-row{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;}
+.src-tag{font-size:10px;padding:2px 7px;border-radius:20px;background:#f0f0eb;border:1px solid #e9e9e9;color:#7b959c;cursor:pointer;}
+.src-tag:hover{border-color:#2ed88e;color:#0a5c3a;}
+
+/* Prompt bar */
+.ai-prompt-zone{padding:10px 12px 12px;background:#f8f9fa;border-top:1px solid #e9e9e9;flex-shrink:0;}
+.ai-prompt-wrap{background:#fff;border:1.5px solid #e9e9e9;border-radius:10px;transition:border-color .2s,box-shadow .2s;overflow:hidden;}
+.ai-prompt-wrap:focus-within{border-color:#2ed88e;box-shadow:0 0 0 3px rgba(46,216,142,.1);}
+.ai-prompt-input{width:100%;padding:9px 12px;background:transparent;border:none;outline:none;font-family:'Inter',sans-serif;font-size:12.5px;color:#231f20;resize:none;line-height:1.4;}
+.ai-prompt-input::placeholder{color:#b9c1c5;}
+.ai-prompt-footer{display:flex;align-items:center;gap:5px;padding:6px 8px;border-top:1px solid #f0f0f0;background:#f8f9fa;}
+.ai-send-btn{margin-left:auto;height:28px;padding:0 14px;border-radius:6px;background:#16303d;border:none;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:#fff;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;}
+.ai-send-btn:hover{background:#2ed88e;color:#16303d;}
+.ai-prompt-hint{font-size:10px;color:#b9c1c5;margin-top:5px;text-align:center;}
+
+/* STATUS BAR */
+.statusbar{height:24px;background:#16303d;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:12px;padding:0 16px;font-size:10.5px;color:rgba(255,255,255,.35);flex-shrink:0;z-index:300;}
+.status-live{display:flex;align-items:center;gap:4px;color:#2ed88e;}
+.sdot{width:5px;height:5px;border-radius:50%;background:#2ed88e;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <a class="logo" onclick="goListing()">
+    <div class="logo-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#16303d"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20c9 0 12-8 12-8"/><path d="M3.82 21.34C4.22 20.44 5 19.8 6 19.8"/></svg>
+    </div>
+    NEXT-GEN
+  </a>
+  <nav class="nav">
+    <span class="nav-item">Dashboard</span>
+    <span class="nav-item">Product</span>
+    <div class="dropdown-wrap">
+      <span class="nav-item active">Pre-Configuration ▾</span>
+      <div class="dd-menu">
+        <div class="dd-item active" onclick="goListing()">Renewal</div>
+        <div class="dd-item">Forms</div>
+        <div class="dd-item">Coverage</div>
+        <div class="dd-item">Parameters</div>
+      </div>
+    </div>
+  </nav>
+  <div class="hdr-right">
+    <div class="hdr-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dce0e2" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif">24</span>
+    </div>
+    <div class="lang">EN ▾</div>
+    <button class="ai-hdr-btn" id="aiHdrBtn" onclick="toggleAI()">
+      <div class="ai-pulse" id="aiPulseDot"></div>
+      ✦ Ask AI
+    </button>
+    <div class="avatar">JD</div>
+  </div>
+</header>
+
+<!-- ══ SCREEN 1 — LISTING ══ -->
+<div id="s-listing" class="screen active">
+  <div class="bc">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7b959c" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span class="sep">›</span><span class="cur">Renewal</span>
+  </div>
+  <div class="listing-body">
+    <div class="pg-header">
+      <div><div class="pg-title">Renewal</div><div class="pg-sub">Manage bulk policy renewal batches</div></div>
+      <button class="btn btn-primary" onclick="goWizard('new')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Initiate New Renewal
+      </button>
+    </div>
+    <div class="stat-row">
+      <div class="stat s-blue"><div class="n">12</div><div class="l">Total Batches</div></div>
+      <div class="stat s-yellow"><div class="n">3</div><div class="l">In Progress</div></div>
+      <div class="stat s-white"><div class="n">1,248</div><div class="l">Policies Processed</div></div>
+      <div class="stat s-green"><div class="n">1,194</div><div class="l">Successfully Renewed</div></div>
+      <div class="stat s-pink"><div class="n">54</div><div class="l">Rejected</div></div>
+    </div>
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2ed88e" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Renewal Batches
+        </span>
+      </div>
+      <div style="padding:14px 20px 0">
+        <div class="search-row">
+          <input class="si" placeholder="Search by batch ID, product type..."/>
+          <button class="sb">Search</button>
+        </div>
+        <div class="filter-row">
+          <div class="filter-l">
+            <span class="cl-all">Clear All</span>
+            <span class="chip">All Statuses <span class="chip-x">×</span></span>
+            <span class="chip">2025–2026 <span class="chip-x">×</span></span>
+          </div>
+          <div class="filter-r">
+            <button class="tb-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export</button>
+            <button class="tb-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> Filter</button>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 20px 20px">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th><input type="checkbox" class="chk"/></th><th>Batch ID</th><th>Product Type</th><th>Expiry Period</th><th>Total Policies</th><th>Renewed</th><th>Rejected</th><th>Initiated Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="goWizard('view','completed')">RNW-2025-001</span></td><td>Motor Insurance</td><td>Jan 2026</td><td>320</td><td>314</td><td>6</td><td>01 Oct 2025, 09:00 AM</td><td><span class="badge b-completed">Completed</span></td><td><button class="btn btn-sm btn-outline" onclick="goWizard('view','completed')">View</button></td></tr>
+              <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="goWizard('view','notices')">RNW-2025-002</span></td><td>Commercial Insurance</td><td>Feb 2026</td><td>180</td><td>178</td><td>2</td><td>01 Nov 2025, 09:00 AM</td><td><span class="badge b-notice">Notices Sent</span></td><td><button class="btn btn-sm btn-outline" onclick="goWizard('view','notices')">View</button></td></tr>
+              <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="goWizard('view','review')">RNW-2025-003</span></td><td>Fleet Insurance</td><td>Mar 2026</td><td>95</td><td>—</td><td>—</td><td>01 Dec 2025, 09:00 AM</td><td><span class="badge b-progress">In Progress</span></td><td><button class="btn btn-sm btn-green" onclick="goWizard('view','review')">Review</button></td></tr>
+              <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="goWizard('view','review')">RNW-2025-004</span></td><td>Health Insurance</td><td>Mar 2026</td><td>220</td><td>—</td><td>—</td><td>02 Dec 2025, 10:30 AM</td><td><span class="badge b-validated">Validated</span></td><td><button class="btn btn-sm btn-green" onclick="goWizard('view','review')">Review</button></td></tr>
+              <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="goWizard('view','new')">RNW-2025-005</span></td><td>Fire Insurance</td><td>Apr 2026</td><td>—</td><td>—</td><td>—</td><td>03 Jan 2026, 09:00 AM</td><td><span class="badge b-pending">Pending</span></td><td><button class="btn btn-sm btn-outline" onclick="goWizard('view','new')">View</button></td></tr>
+            </tbody>
+          </table>
+          <div class="pag">
+            <div class="rsel">Rows/page <select><option>10</option><option>25</option></select></div>
+            <div>1 to 5 of 12 records</div>
+            <div class="pag-btns"><button class="pb" disabled>«</button><button class="pb" disabled>‹</button><button class="pb act">1</button><button class="pb">2</button><button class="pb">›</button><button class="pb">»</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 2 — WIZARD ══ -->
+<div id="s-wizard" class="screen">
+  <div class="bc">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7b959c" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span class="sep">›</span>
+    <a onclick="goListing()">Renewal</a>
+    <span class="sep">›</span>
+    <span class="cur" id="wiz-bc">New Renewal Batch</span>
+  </div>
+  <div class="wizard">
+    <!-- Sidebar -->
+    <div class="wiz-sidebar">
+      <div class="wiz-sidebar-top">
+        <div class="batch-id" id="wiz-batch-id">New Batch</div>
+        <div class="batch-meta" id="wiz-batch-meta">Configure and submit</div>
+      </div>
+      <div class="steps">
+        <div class="step active" id="stp-1" onclick="goStep(1)"><div class="snum cur" id="sn-1">1</div><div class="slabel">Bulk Processing</div></div>
+        <div class="step" id="stp-2" onclick="goStep(2)"><div class="snum todo" id="sn-2">2</div><div class="slabel">Premium Calculation</div></div>
+        <div class="step" id="stp-3" onclick="goStep(3)"><div class="snum todo" id="sn-3">3</div><div class="slabel">AML &amp; Validation</div></div>
+        <div class="step" id="stp-4" onclick="goStep(4)"><div class="snum todo" id="sn-4">4</div><div class="slabel">Review &amp; Reject</div></div>
+        <div class="step" id="stp-5" onclick="goStep(5)"><div class="snum todo" id="sn-5">5</div><div class="slabel">Renewal Notices</div></div>
+        <div class="step" id="stp-6" onclick="goStep(6)"><div class="snum todo" id="sn-6">6</div><div class="slabel">Confirmation Tracking</div></div>
+      </div>
+      <!-- AI button in sidebar -->
+      <button class="ai-sidebar-btn" id="aiSidebarBtn" onclick="toggleAI()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L11.5 10H2.5L7 1.5Z" fill="#2ed88e"/><path d="M4.5 7.5H9.5" stroke="#16303d" stroke-width="1.2" stroke-linecap="round"/></svg>
+        ✦ Ask AI Assistant
+      </button>
+    </div>
+
+    <!-- Main -->
+    <div class="wiz-main">
+      <div class="wiz-content">
+
+        <!-- STEP 1 -->
+        <div id="sp-1" class="step-panel active">
+          <div class="panel-hd"><div><div class="panel-title">Step 1 — Bulk Processing</div><div class="panel-sub">Configure the renewal batch. System will identify all eligible policies 3 months before expiry.</div></div></div>
+          <div class="fs">
+            <div class="fs-hd"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2ed88e" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="fs-title">Renewal Configuration</span></div>
+            <div class="fs-body">
+              <div class="fg">
+                <div class="fgrp"><label>Product Type <span class="r">*</span></label><select class="fsel"><option value="">Select Product Type</option><option>Motor Insurance</option><option>Commercial Insurance</option><option>Fleet Insurance</option><option>Health Insurance</option><option>Fire Insurance</option></select></div>
+                <div class="fgrp"><label>Policy Expiry Month <span class="r">*</span></label><input class="fi" type="month" value="2026-03"/></div>
+                <div class="fgrp"><label>Renewal Run Date <span class="r">*</span></label><input class="fi" type="date" value="2025-12-01"/></div>
+                <div class="fgrp"><label>Owner Party</label><select class="fsel"><option value="">Select Owner</option><option>GIG Insurance</option><option>Oriental Insurance</option></select></div>
+                <div class="fgrp"><label>Rate Effective Date <span class="r">*</span></label><input class="fi" type="date" value="2026-01-01"/></div>
+                <div class="fgrp"><label>AML Check</label><select class="fsel"><option>Enabled</option><option>Disabled</option></select></div>
+              </div>
+              <div class="fgrp full" style="margin-bottom:0"><label>Comments</label><textarea class="fta" placeholder="Add any notes about this renewal batch..."></textarea></div>
+            </div>
+          </div>
+          <div class="fs">
+            <div class="fs-hd"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2ed88e" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="fs-title">Eligible Policy Preview</span></div>
+            <div class="fs-body">
+              <div class="info-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a5c3a" stroke-width="2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>System will automatically identify all policies expiring in <strong>March 2026</strong>. Estimated count: <strong>220 policies</strong>.</div>
+              <div class="tbl-wrap"><table><thead><tr><th>Policy ID</th><th>Insured Name</th><th>Product Type</th><th>Expiry Date</th><th>Current Premium</th></tr></thead><tbody>
+                <tr><td><span class="lnk" onclick="openPolicy('PLY-10001')">PLY-10001</span></td><td>Rajesh Kumar</td><td>Health Insurance</td><td>31 Mar 2026</td><td>₹ 12,500</td></tr>
+                <tr><td><span class="lnk" onclick="openPolicy('PLY-10002')">PLY-10002</span></td><td>Anita Sharma</td><td>Health Insurance</td><td>31 Mar 2026</td><td>₹ 8,200</td></tr>
+                <tr><td><span class="lnk" onclick="openPolicy('PLY-10003')">PLY-10003</span></td><td>Mohan Das</td><td>Health Insurance</td><td>31 Mar 2026</td><td>₹ 22,000</td></tr>
+                <tr><td><span class="lnk" onclick="openPolicy('PLY-10004')">PLY-10004</span></td><td>Priya Nair</td><td>Health Insurance</td><td>31 Mar 2026</td><td>₹ 15,800</td></tr>
+                <tr><td colspan="5" style="text-align:center;color:#7b959c;font-size:12px;padding:10px">+ 216 more policies</td></tr>
+              </tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="sp-2" class="step-panel">
+          <div class="panel-hd"><div><div class="panel-title">Step 2 — Premium Calculation</div><div class="panel-sub">New premiums calculated using rates effective 01 Jan 2026. Review below.</div></div><span class="badge b-completed">Calculated</span></div>
+          <div class="sum-strip">
+            <div class="sum-item"><div class="sl">Total Policies</div><div class="sv">220</div></div>
+            <div class="sum-item"><div class="sl">Avg Premium Change</div><div class="sv" style="color:#28a745">+5.4%</div></div>
+            <div class="sum-item"><div class="sl">Lowest New Premium</div><div class="sv">₹ 6,300</div></div>
+            <div class="sum-item"><div class="sl">Highest New Premium</div><div class="sv">₹ 48,000</div></div>
+            <div class="sum-item"><div class="sl">Rate Effective</div><div class="sv">01 Jan 2026</div></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="card-title">Premium Calculation Results</span></div>
+            <div style="padding:14px 20px 0"><div class="search-row"><input class="si" placeholder="Search by policy ID or insured name..."/><button class="sb">Search</button></div></div>
+            <div style="padding:0 20px 20px"><div class="tbl-wrap"><table>
+              <thead><tr><th><input type="checkbox" class="chk"/></th><th>Policy ID</th><th>Insured Name</th><th>Current Premium</th><th>New Premium</th><th>Change</th><th>Change %</th></tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10001')">PLY-10001</span></td><td>Rajesh Kumar</td><td>₹ 12,500</td><td><span data-prem="PLY-10001">₹ 13,200</span><span data-discbadge="PLY-10001"></span></td><td data-change="PLY-10001" style="color:#28a745">+₹ 700</td><td data-changepct="PLY-10001" style="color:#28a745">+5.6%</td></tr>
+                <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10002')">PLY-10002</span></td><td>Anita Sharma</td><td>₹ 8,200</td><td><span data-prem="PLY-10002">₹ 8,700</span><span data-discbadge="PLY-10002"></span></td><td style="color:#28a745">+₹ 500</td><td style="color:#28a745">+6.1%</td></tr>
+                <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10003')">PLY-10003</span></td><td>Mohan Das</td><td>₹ 22,000</td><td><span data-prem="PLY-10003">₹ 23,100</span><span data-discbadge="PLY-10003"></span></td><td style="color:#28a745">+₹ 1,100</td><td style="color:#28a745">+5.0%</td></tr>
+                <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10004')">PLY-10004</span></td><td>Priya Nair</td><td>₹ 15,800</td><td><span data-prem="PLY-10004">₹ 16,600</span><span data-discbadge="PLY-10004"></span></td><td style="color:#28a745">+₹ 800</td><td style="color:#28a745">+5.1%</td></tr>
+                <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10005')">PLY-10005</span></td><td>Vikram Singh</td><td>₹ 31,500</td><td><span data-prem="PLY-10005">₹ 33,075</span><span data-discbadge="PLY-10005"></span></td><td style="color:#28a745">+₹ 1,575</td><td style="color:#28a745">+5.0%</td></tr>
+                <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10006')">PLY-10006</span></td><td>Sunita Reddy</td><td>₹ 9,400</td><td><span data-prem="PLY-10006">₹ 9,870</span><span data-discbadge="PLY-10006"></span></td><td style="color:#28a745">+₹ 470</td><td style="color:#28a745">+5.0%</td></tr>
+              </tbody>
+            </table>
+            <div class="pag"><div class="rsel">Rows/page <select><option>10</option><option>25</option></select></div><div>1 to 10 of 220 records</div><div class="pag-btns"><button class="pb" disabled>«</button><button class="pb" disabled>‹</button><button class="pb act">1</button><button class="pb">2</button><button class="pb">›</button><button class="pb">»</button></div></div>
+            </div></div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="sp-3" class="step-panel">
+          <div class="panel-hd"><div><div class="panel-title">Step 3 — AML &amp; Validation</div><div class="panel-sub">Automated checks run across all 220 policies. Review results below.</div></div><span class="badge b-validated">Checks Complete</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;">
+            <div class="res-card" style="flex-direction:column;align-items:flex-start;gap:8px;"><div class="res-icon green">✓</div><div class="res-val" style="color:#28a745">217</div><div style="font-size:12px;color:#7b959c;">AML Passed</div></div>
+            <div class="res-card" style="flex-direction:column;align-items:flex-start;gap:8px;"><div class="res-icon yellow">⚠</div><div class="res-val" style="color:#856404">2</div><div style="font-size:12px;color:#7b959c;">AML Flagged</div></div>
+            <div class="res-card" style="flex-direction:column;align-items:flex-start;gap:8px;"><div class="res-icon red">✕</div><div class="res-val" style="color:#f24456">1</div><div style="font-size:12px;color:#7b959c;">Payment Failed</div></div>
+            <div class="res-card" style="flex-direction:column;align-items:flex-start;gap:8px;"><div class="res-icon green">✓</div><div class="res-val" style="color:#28a745">220</div><div style="font-size:12px;color:#7b959c;">Data Valid</div></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="card-title">Validation Results</span></div>
+            <div style="padding:0 20px 20px;margin-top:16px;">
+              <div class="tabs">
+                <div class="tab active" onclick="switchTab(this,'vt-all')">All (220)</div>
+                <div class="tab" onclick="switchTab(this,'vt-pass')">Passed (217)</div>
+                <div class="tab" onclick="switchTab(this,'vt-flag')">Flagged (2) <span class="tab-dot"></span></div>
+                <div class="tab" onclick="switchTab(this,'vt-fail')">Failed (1) <span class="tab-dot"></span></div>
+              </div>
+              <div id="vt-all" class="tc active"><div class="tbl-wrap"><table>
+                <thead><tr><th>Policy ID</th><th>Insured Name</th><th>AML Status</th><th>Payment Status</th><th>Data Validity</th><th>Overall</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="lnk" onclick="openPolicy('PLY-10001')">PLY-10001</span></td><td>Rajesh Kumar</td><td><span class="badge b-validated">Passed</span></td><td><span class="badge b-validated">Clear</span></td><td><span class="badge b-validated">Valid</span></td><td><span class="badge b-validated">Passed</span></td></tr>
+                  <tr><td><span class="lnk" onclick="openPolicy('PLY-10002')">PLY-10002</span></td><td>Anita Sharma</td><td><span class="badge b-validated">Passed</span></td><td><span class="badge b-validated">Clear</span></td><td><span class="badge b-validated">Valid</span></td><td><span class="badge b-validated">Passed</span></td></tr>
+                  <tr><td><span class="lnk" onclick="openPolicy('PLY-10003')">PLY-10003</span></td><td>Mohan Das</td><td><span class="badge b-notice">Flagged</span></td><td><span class="badge b-validated">Clear</span></td><td><span class="badge b-validated">Valid</span></td><td><span class="badge b-notice">Flagged</span></td></tr>
+                  <tr><td><span class="lnk" onclick="openPolicy('PLY-10004')">PLY-10004</span></td><td>Priya Nair</td><td><span class="badge b-validated">Passed</span></td><td><span class="badge b-validated">Clear</span></td><td><span class="badge b-validated">Valid</span></td><td><span class="badge b-validated">Passed</span></td></tr>
+                  <tr><td><span class="lnk" onclick="openPolicy('PLY-10005')">PLY-10005</span></td><td>Vikram Singh</td><td><span class="badge b-notice">Flagged</span></td><td><span class="badge b-validated">Clear</span></td><td><span class="badge b-validated">Valid</span></td><td><span class="badge b-notice">Flagged</span></td></tr>
+                  <tr><td><span class="lnk" onclick="openPolicy('PLY-10006')">PLY-10006</span></td><td>Sunita Reddy</td><td><span class="badge b-validated">Passed</span></td><td><span class="badge b-rejected">Outstanding</span></td><td><span class="badge b-validated">Valid</span></td><td><span class="badge b-rejected">Failed</span></td></tr>
+                </tbody>
+              </table></div></div>
+              <div id="vt-pass" class="tc"><div style="text-align:center;padding:30px;color:#7b959c;font-size:13px;">217 policies passed all validation checks.</div></div>
+              <div id="vt-flag" class="tc"><div class="warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#856404" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>These policies have been flagged for AML review.</div><div class="tbl-wrap"><table><thead><tr><th>Policy ID</th><th>Insured</th><th>AML Flag Reason</th><th>Risk Level</th></tr></thead><tbody><tr><td><span class="lnk">PLY-10003</span></td><td>Mohan Das</td><td>High transaction volume in last 6 months</td><td><span class="badge b-notice">Medium</span></td></tr><tr><td><span class="lnk">PLY-10005</span></td><td>Vikram Singh</td><td>Name match in sanctions list (pending review)</td><td><span class="badge b-rejected">High</span></td></tr></tbody></table></div></div>
+              <div id="vt-fail" class="tc"><div class="warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#856404" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>This policy failed validation and cannot be renewed without resolution.</div><div class="tbl-wrap"><table><thead><tr><th>Policy ID</th><th>Insured</th><th>Failure Reason</th></tr></thead><tbody><tr><td><span class="lnk">PLY-10006</span></td><td>Sunita Reddy</td><td>Outstanding premium payment of ₹ 4,200 pending since Oct 2025</td></tr></tbody></table></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div id="sp-4" class="step-panel">
+          <div class="panel-hd"><div><div class="panel-title">Step 4 — Review &amp; Reject</div><div class="panel-sub">Review all policies. You may reject any policy before notices are sent.</div></div></div>
+          <div class="sum-strip">
+            <div class="sum-item"><div class="sl">Total</div><div class="sv">220</div></div>
+            <div class="sum-item"><div class="sl">Approved</div><div class="sv" style="color:#28a745">218</div></div>
+            <div class="sum-item"><div class="sl">Rejected</div><div class="sv" style="color:#f24456">2</div></div>
+            <div class="sum-item"><div class="sl">AML Flagged</div><div class="sv" style="color:#856404">2</div></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="card-title">Policy Review List</span></div>
+            <div style="padding:14px 20px 0">
+              <div class="search-row"><input class="si" placeholder="Search by policy ID or insured name..."/><button class="sb">Search</button></div>
+              <div class="tabs">
+                <div class="tab active" onclick="switchTab(this,'rt-all')">All (220)</div>
+                <div class="tab" onclick="switchTab(this,'rt-rej')">Rejected (2) <span class="tab-dot"></span></div>
+              </div>
+            </div>
+            <div style="padding:0 20px 20px">
+              <div id="rt-all" class="tc active"><div class="tbl-wrap"><table>
+                <thead><tr><th><input type="checkbox" class="chk"/></th><th>Policy ID</th><th>Insured Name</th><th>New Premium</th><th>AML</th><th>Renewal Status</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10001')">PLY-10001</span></td><td>Rajesh Kumar</td><td><span data-prem="PLY-10001">₹ 13,200</span><span data-discbadge="PLY-10001"></span></td><td><span class="badge b-validated">Passed</span></td><td><span class="badge b-validated">Approved</span></td><td><button class="btn btn-sm btn-danger" onclick="showModal('rejectModal')">Reject</button></td></tr>
+                  <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10002')">PLY-10002</span></td><td>Anita Sharma</td><td><span data-prem="PLY-10002">₹ 8,700</span><span data-discbadge="PLY-10002"></span></td><td><span class="badge b-validated">Passed</span></td><td><span class="badge b-validated">Approved</span></td><td><button class="btn btn-sm btn-danger" onclick="showModal('rejectModal')">Reject</button></td></tr>
+                  <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10003')">PLY-10003</span></td><td>Mohan Das</td><td><span data-prem="PLY-10003">₹ 23,100</span></td><td><span class="badge b-notice">Flagged</span></td><td><span class="badge b-rejected">Rejected</span></td><td><span style="font-size:11px;color:#7b959c;">High claims</span></td></tr>
+                  <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10004')">PLY-10004</span></td><td>Priya Nair</td><td><span data-prem="PLY-10004">₹ 16,600</span><span data-discbadge="PLY-10004"></span></td><td><span class="badge b-validated">Passed</span></td><td><span class="badge b-validated">Approved</span></td><td><button class="btn btn-sm btn-danger" onclick="showModal('rejectModal')">Reject</button></td></tr>
+                  <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10005')">PLY-10005</span></td><td>Vikram Singh</td><td><span data-prem="PLY-10005">₹ 33,075</span></td><td><span class="badge b-notice">Flagged</span></td><td><span class="badge b-pending">Pending Review</span></td><td><button class="btn btn-sm btn-outline">Review AML</button></td></tr>
+                  <tr><td><input type="checkbox" class="chk"/></td><td><span class="lnk" onclick="openPolicy('PLY-10006')">PLY-10006</span></td><td>Sunita Reddy</td><td><span data-prem="PLY-10006">₹ 9,870</span></td><td><span class="badge b-validated">Passed</span></td><td><span class="badge b-rejected">Rejected</span></td><td><span style="font-size:11px;color:#7b959c;">Outstanding payment</span></td></tr>
+                </tbody>
+              </table></div></div>
+              <div id="rt-rej" class="tc"><div class="warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#856404" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>2 policies rejected. These will not receive renewal notices.</div><div class="tbl-wrap"><table><thead><tr><th>Policy ID</th><th>Insured Name</th><th>New Premium</th><th>Reason</th><th>Rejected By</th><th>Rejected On</th><th>Action</th></tr></thead><tbody><tr><td><span class="lnk">PLY-10003</span></td><td>Mohan Das</td><td>₹ 23,100</td><td>High claim history</td><td>Admin – John</td><td>03 Dec 2025</td><td><button class="btn btn-sm btn-outline" onclick="showModal('reinstateModal')">Reinstate</button></td></tr><tr><td><span class="lnk">PLY-10006</span></td><td>Sunita Reddy</td><td>₹ 9,870</td><td>Outstanding payment</td><td>Admin – John</td><td>03 Dec 2025</td><td><button class="btn btn-sm btn-outline" onclick="showModal('reinstateModal')">Reinstate</button></td></tr></tbody></table></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div id="sp-5" class="step-panel">
+          <div class="panel-hd"><div><div class="panel-title">Step 5 — Renewal Notices</div><div class="panel-sub">Preview and send renewal notices to 218 approved insured parties.</div></div><button class="btn btn-primary" onclick="showModal('sendModal')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send All Notices</button></div>
+          <div style="display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start">
+            <div class="notice-box">
+              <div class="n-logo">🌿 NEXT-GEN Pysurance</div>
+              <div class="n-date">Date: 03 December 2025</div>
+              <div class="n-to"><strong>To:</strong> Rajesh Kumar<br/>123, MG Road, Bengaluru – 560001<br/>rajesh.kumar@email.com</div>
+              <div class="n-body"><strong>Subject: Renewal Notice for Policy PLY-10001</strong><br/><br/>Dear Mr. Rajesh Kumar,<br/><br/>Your <strong>Health Insurance</strong> policy is due for renewal on <strong>31 March 2026</strong>.</div>
+              <table class="n-tbl"><thead><tr><th>Detail</th><th>Current Policy</th><th>Renewal Policy</th></tr></thead><tbody><tr><td>Policy Number</td><td>PLY-10001</td><td>PLY-10001-R</td></tr><tr><td>Policy Period</td><td>01 Apr 2025 – 31 Mar 2026</td><td>01 Apr 2026 – 31 Mar 2027</td></tr><tr><td>Sum Insured</td><td>₹ 5,00,000</td><td>₹ 5,00,000</td></tr><tr><td>Annual Premium</td><td>₹ 12,500</td><td id="notice-annual-prem"><strong>₹ 13,200</strong></td></tr><tr><td>GST (18%)</td><td>₹ 2,250</td><td id="notice-gst">₹ 2,376</td></tr><tr><td>Total Payable</td><td>₹ 14,750</td><td id="notice-total-payable"><strong>₹ 15,576</strong></td></tr></tbody></table>
+              <div class="n-body">Please confirm your acceptance by <strong>15 March 2026</strong>.</div>
+              <div class="n-sig">Yours sincerely,<br/><strong>Renewal Team</strong><br/>NEXT-GEN Pysurance Pvt. Ltd.</div>
+            </div>
+            <div>
+              <div class="card" style="margin-bottom:12px"><div class="card-hd"><span class="card-title">Send Configuration</span></div><div style="padding:16px;display:flex;flex-direction:column;gap:12px"><div class="fgrp"><label>Send via</label><select class="fsel"><option>Email + Portal notification</option><option>Email only</option><option>Portal only</option></select></div><div class="fgrp"><label>Confirm By Date <span class="r">*</span></label><input class="fi" type="date" value="2026-03-15"/></div><div style="font-size:12px;color:#7b959c;padding:10px;background:#f8f8f8;border-radius:8px">📨 <strong>218 notices</strong> will be sent.<br/>❌ <strong>2 policies</strong> excluded (rejected).</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div id="sp-6" class="step-panel">
+          <div class="panel-hd"><div><div class="panel-title">Step 6 — Confirmation Tracking</div><div class="panel-sub">218 notices sent on 03 Dec 2025. Track insured responses below.</div></div><span class="badge b-notice">Notices Sent</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px">
+            <div class="stat s-blue"><div class="n">218</div><div class="l">Notices Sent</div></div>
+            <div class="stat s-green"><div class="n">142</div><div class="l">Confirmed &amp; Renewed</div></div>
+            <div class="stat s-pink"><div class="n">18</div><div class="l">Declined</div></div>
+            <div class="stat s-white"><div class="n">58</div><div class="l">Awaiting Response</div></div>
+          </div>
+          <div class="card" style="margin-bottom:16px"><div style="padding:16px 20px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#7b959c;margin-bottom:6px"><span>Overall Renewal Progress</span><span>142 / 218 confirmed (65%)</span></div><div class="prog-wrap"><div class="prog-bar" style="width:65%"></div></div></div></div>
+          <div class="card"><div class="card-hd"><span class="card-title">Policy Confirmation Status</span></div>
+            <div style="padding:0 20px 20px;margin-top:16px"><div class="tbl-wrap"><table>
+              <thead><tr><th>Policy ID</th><th>Insured Name</th><th>Old Premium</th><th>New Premium</th><th>Notice Sent</th><th>Response</th><th>Renewed On</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><span class="lnk" onclick="openPolicy('PLY-10001')">PLY-10001</span></td><td>Rajesh Kumar</td><td>₹ 12,500</td><td><span data-prem="PLY-10001">₹ 13,200</span><span data-discbadge="PLY-10001"></span></td><td>03 Dec 2025</td><td>Confirmed</td><td>10 Dec 2025</td><td><span class="badge b-renewed">Renewed</span></td></tr>
+                <tr><td><span class="lnk" onclick="openPolicy('PLY-10002')">PLY-10002</span></td><td>Anita Sharma</td><td>₹ 8,200</td><td><span data-prem="PLY-10002">₹ 8,700</span></td><td>03 Dec 2025</td><td>Confirmed</td><td>12 Dec 2025</td><td><span class="badge b-renewed">Renewed</span></td></tr>
+                <tr><td><span class="lnk" onclick="openPolicy('PLY-10004')">PLY-10004</span></td><td>Priya Nair</td><td>₹ 15,800</td><td><span data-prem="PLY-10004">₹ 16,600</span></td><td>03 Dec 2025</td><td>Declined</td><td>—</td><td><span class="badge b-rejected">Not Renewed</span></td></tr>
+                <tr><td><span class="lnk" onclick="openPolicy('PLY-10005')">PLY-10005</span></td><td>Vikram Singh</td><td>₹ 31,500</td><td><span data-prem="PLY-10005">₹ 33,075</span></td><td>03 Dec 2025</td><td>—</td><td>—</td><td><span class="badge b-awaiting">Awaiting</span></td></tr>
+                <tr><td><span class="lnk">PLY-10008</span></td><td>Kavitha Rao</td><td>₹ 11,200</td><td>₹ 11,760</td><td>03 Dec 2025</td><td>Confirmed</td><td>15 Dec 2025</td><td><span class="badge b-renewed">Renewed</span></td></tr>
+              </tbody>
+            </table></div></div>
+          </div>
+        </div>
+
+      </div><!-- /wiz-content -->
+
+      <div class="wiz-footer">
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-outline" onclick="goListing()">← Back to Listing</button>
+          <button class="btn btn-outline" id="btn-save-draft">Save Draft</button>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-outline" id="btn-prev" onclick="prevStep()" style="display:none">‹ Previous</button>
+          <button class="btn btn-primary" id="btn-next" onclick="nextStep()">Submit &amp; Continue →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 3 — POLICY DETAIL ══ -->
+<div id="s-policy" class="screen">
+  <div class="bc">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7b959c" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span class="sep">›</span><a onclick="goListing()">Renewal</a>
+    <span class="sep">›</span><a onclick="backToRenewal()" id="pol-bc-batch">RNW-2025-004</a>
+    <span class="sep">›</span><span class="cur" id="pol-bc-id">PLY-10001</span>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:24px 32px;">
+    <!-- Policy Banner -->
+    <div style="background:linear-gradient(135deg,#16303d 0%,#1b4a3a 100%);border-radius:14px;padding:22px 28px;margin-bottom:22px;display:flex;align-items:center;position:relative;overflow:hidden;">
+      <div style="position:absolute;right:-24px;top:-24px;width:130px;height:130px;border-radius:50%;background:rgba(46,216,142,.07);pointer-events:none;"></div>
+      <div style="position:absolute;right:60px;bottom:-36px;width:90px;height:90px;border-radius:50%;background:rgba(46,216,142,.04);pointer-events:none;"></div>
+      <div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;color:#fff;">
+        <div><div style="font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Policy No.</div><div style="font-size:19px;font-weight:700;" id="pol-num">PLY-10001</div></div>
+        <div><div style="font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Insured</div><div style="font-size:14px;font-weight:600;" id="pol-insured">Rajesh Kumar</div></div>
+        <div><div style="font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Product</div><div style="font-size:14px;font-weight:600;" id="pol-product">Health Insurance</div></div>
+        <div><div style="font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Sum Insured</div><div style="font-size:14px;font-weight:600;" id="pol-si">₹ 5,00,000</div></div>
+        <div><div style="font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px;">Expiry</div><div style="font-size:14px;font-weight:600;" id="pol-expiry">31 Mar 2026</div></div>
+      </div>
+      <div id="pol-disc-banner-badge" style="display:none;background:#2ed88e;color:#16303d;font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;flex-shrink:0;margin-left:20px;white-space:nowrap;">15% Discount Applied ✓</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 350px;gap:20px;align-items:start;">
+      <!-- LEFT: Premium Breakdown + Coverage -->
+      <div>
+        <!-- Premium Breakdown Card -->
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-hd">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2ed88e" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Premium Breakdown
+            </span>
+            <span style="font-size:11px;font-weight:600;background:#cce5ff;color:#004085;padding:3px 10px;border-radius:20px;">Renewal · Apr 2026</span>
+          </div>
+          <div style="padding:0 20px 20px;">
+            <table style="width:100%;border-collapse:collapse;margin-top:14px;">
+              <thead><tr style="background:#f8f9fa;"><th style="padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:#7b959c;text-transform:uppercase;letter-spacing:.4px;">Component</th><th style="padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:#7b959c;text-transform:uppercase;letter-spacing:.4px;">Description</th><th style="padding:10px 14px;text-align:right;font-size:11px;font-weight:700;color:#7b959c;text-transform:uppercase;letter-spacing:.4px;">Amount</th></tr></thead>
+              <tbody id="pol-line-items">
+                <tr style="border-bottom:1px solid #f5f5f5;"><td style="padding:13px 14px;font-size:13px;font-weight:600;color:#231f20;">Health Cover</td><td style="padding:13px 14px;font-size:12px;color:#7b959c;" id="pol-li-desc1">Sum Insured ₹ 5,00,000 · Individual Plan</td><td style="padding:13px 14px;text-align:right;font-size:13px;font-weight:600;color:#231f20;" id="pol-li-amt1">₹ 9,800</td></tr>
+                <tr style="border-bottom:1px solid #f5f5f5;"><td style="padding:13px 14px;font-size:13px;font-weight:600;color:#231f20;">Critical Illness Rider</td><td style="padding:13px 14px;font-size:12px;color:#7b959c;">Coverage up to ₹ 2,00,000</td><td style="padding:13px 14px;text-align:right;font-size:13px;font-weight:600;color:#231f20;" id="pol-li-amt2">₹ 1,900</td></tr>
+                <tr style="border-bottom:1px solid #f5f5f5;"><td style="padding:13px 14px;font-size:13px;font-weight:600;color:#231f20;">Maternity Benefit</td><td style="padding:13px 14px;font-size:12px;color:#7b959c;">Add-on · Normal &amp; C-section covered</td><td style="padding:13px 14px;text-align:right;font-size:13px;font-weight:600;color:#231f20;">₹ 800</td></tr>
+                <tr style="border-bottom:1px solid #f5f5f5;"><td style="padding:13px 14px;font-size:13px;font-weight:600;color:#231f20;">Age Loading</td><td style="padding:13px 14px;font-size:12px;color:#7b959c;">Age band 40–45 · Risk factor 5.6%</td><td style="padding:13px 14px;text-align:right;font-size:13px;font-weight:600;color:#231f20;">₹ 700</td></tr>
+              </tbody>
+              <tfoot>
+                <tr style="border-top:1px solid #e9e9e9;background:#fafafa;"><td colspan="2" style="padding:12px 14px;font-size:13px;font-weight:600;color:#231f20;">Sub-total (pre-tax)</td><td style="padding:12px 14px;text-align:right;font-size:15px;font-weight:700;color:#231f20;" id="pol-subtotal">₹ 13,200</td></tr>
+                <tr id="pol-disc-row" style="display:none;background:#eafbf4;border-top:1px solid #b3eed6;">
+                  <td style="padding:11px 14px;font-size:13px;font-weight:600;color:#0a5c3a;" id="pol-disc-label">Loyalty Discount (15%)</td>
+                  <td style="padding:11px 14px;font-size:12px;color:#0a5c3a;"></td>
+                  <td style="padding:11px 14px;text-align:right;font-size:13px;font-weight:700;color:#0a5c3a;" id="pol-disc-amt">− ₹ 1,980</td>
+                </tr>
+                <tr style="background:#16303d;"><td colspan="2" style="padding:15px 14px;font-size:14px;font-weight:700;color:#fff;">Total Renewal Premium</td><td style="padding:15px 14px;text-align:right;font-size:20px;font-weight:700;color:#2ed88e;" id="pol-total">₹ 13,200</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Coverage Amendments -->
+        <div class="card">
+          <div class="card-hd">
+            <span class="card-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2ed88e" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Coverage Amendments
+            </span>
+          </div>
+          <div style="padding:16px 20px;">
+            <div class="info-box" style="margin-bottom:14px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a5c3a" stroke-width="2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Amendments made here apply to the renewal policy only. Current policy is unaffected.</div>
+            <div class="fg fg2">
+              <div class="fgrp"><label>Sum Insured for Renewal</label><select class="fsel"><option>₹ 5,00,000 (same as current)</option><option>₹ 7,50,000 (+upgrade)</option><option>₹ 10,00,000 (+upgrade)</option></select></div>
+              <div class="fgrp"><label>Payment Plan</label><select class="fsel"><option>Annual (single payment)</option><option>Semi-annual (2 instalments)</option><option>Quarterly (4 instalments)</option></select></div>
+              <div class="fgrp"><label>Policyholder Name</label><input class="fi" id="pol-holder-name" value="Rajesh Kumar"/></div>
+              <div class="fgrp"><label>Contact / Email</label><input class="fi" value="rajesh.kumar@email.com"/></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Discount Panel + History -->
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-hd"><span class="card-title" style="color:#0a5c3a;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2ed88e" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>Add Discount</span></div>
+
+          <!-- Discount form (pre-filled for demo) -->
+          <div id="pol-disc-form" style="padding:16px;">
+            <div class="fgrp" style="margin-bottom:13px;"><label>Discount Type <span class="r">*</span></label>
+              <select class="fsel" id="pol-disc-type">
+                <option value="">Select Type</option>
+                <option value="loyalty" selected>Loyalty Discount</option>
+                <option value="special">Special Promotional</option>
+                <option value="no-claim">No Claim Bonus</option>
+                <option value="corporate">Corporate Group</option>
+              </select>
+            </div>
+            <div class="fgrp" style="margin-bottom:13px;"><label>Discount % <span class="r">*</span></label><input class="fi" id="pol-disc-pct" type="number" min="1" max="30" value="15" placeholder="e.g. 15"/></div>
+            <div class="fgrp" style="margin-bottom:13px;"><label>Authorised By</label><input class="fi" value="John D. (Renewal Manager)" disabled/></div>
+            <div class="fgrp" style="margin-bottom:16px;"><label>Reason <span class="r">*</span></label><textarea class="fta" id="pol-disc-reason" style="min-height:58px">Long-term customer — 6 years, no major claims</textarea></div>
+            <button class="btn btn-green" style="width:100%;justify-content:center;" onclick="applyDiscount()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Apply Discount to Policy
+            </button>
+          </div>
+
+          <!-- Applied state (hidden until discount applied) -->
+          <div id="pol-disc-applied" style="display:none;padding:16px;">
+            <div style="background:#eafbf4;border:1.5px solid #2ed88e;border-radius:10px;padding:18px;text-align:center;">
+              <div style="font-size:28px;font-weight:700;color:#2ed88e;margin-bottom:4px;" id="pol-applied-pct">15%</div>
+              <div style="font-size:13px;font-weight:700;color:#0a5c3a;margin-bottom:3px;" id="pol-applied-label">Loyalty Discount Applied ✓</div>
+              <div style="font-size:11px;color:#7b959c;margin-bottom:14px;" id="pol-applied-saving">Saving ₹ 1,980 · New premium ₹ 11,220</div>
+              <button class="btn btn-outline btn-sm" onclick="removeDiscount()" style="width:100%;justify-content:center;">Remove Discount</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Renewal History -->
+        <div class="card">
+          <div class="card-hd"><span class="card-title">Renewal History</span></div>
+          <div style="padding:12px 20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0f0f0;">
+              <div><div style="font-size:12px;font-weight:600;color:#231f20;" id="pol-hist-id">PLY-10001</div><div style="font-size:11px;color:#7b959c;">Premium ₹ 11,800 · No claims · 2024–25</div></div>
+              <span class="badge b-renewed">Year 5</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0f0f0;">
+              <div><div style="font-size:12px;font-weight:600;color:#231f20;" id="pol-hist-id2">PLY-10001</div><div style="font-size:11px;color:#7b959c;">Premium ₹ 11,200 · No claims · 2023–24</div></div>
+              <span class="badge b-renewed">Year 4</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;">
+              <div><div style="font-size:12px;font-weight:600;color:#231f20;" id="pol-hist-id3">PLY-10001</div><div style="font-size:11px;color:#7b959c;">Premium ₹ 10,600 · No claims · 2022–23</div></div>
+              <span class="badge b-renewed">Year 3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="wiz-footer">
+    <button class="btn btn-outline" onclick="backToRenewal()">← Back to Renewal</button>
+    <button class="btn btn-primary" onclick="saveAndReturn()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      Save Changes &amp; Return to Renewal →
+    </button>
+  </div>
+</div>
+
+<!-- ══ AI WORKSPACE PANEL ══ -->
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-hdr">
+    <div class="ai-panel-avatar">
+      <svg viewBox="0 0 16 16" fill="none" width="16" height="16">
+        <path d="M8 1.5L12.5 10H3.5L8 1.5Z" fill="#2ed88e"/>
+        <path d="M5.5 7.5H10.5" stroke="#16303d" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="ai-panel-title">AI Renewal Assistant</div>
+      <div class="ai-panel-sub" id="aiPanelSub">Step 1 · Bulk Processing</div>
+    </div>
+    <div class="ai-live"><div class="ai-live-dot"></div>Live</div>
+    <button class="ai-close-btn" onclick="toggleAI()">×</button>
+  </div>
+
+  <div class="ai-ctx-bar">
+    <div class="ai-ctx-dot"></div>
+    <span id="aiCtxText">Context: Bulk Processing — configure your renewal batch</span>
+  </div>
+
+  <div class="ai-suggestions" id="aiSuggestions">
+    <div class="ai-sug-label">Suggested for this step</div>
+  </div>
+
+  <div class="ai-convo" id="aiConvo">
+    <div class="ai-msg-ai">
+      <div class="ai-av"><svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M7 1.5L11.5 10H2.5L7 1.5Z" fill="#2ed88e"/><path d="M4.5 7.5H9.5" stroke="#16303d" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="ai-bubble-wrap">
+        <div class="ai-tag"><div class="ai-tag-dot"></div>AI Assistant</div>
+        <p style="color:#231f20">Hi Poojitha! I'm your AI assistant for this renewal batch. Ask me anything — policy counts, premium analysis, AML flags, notice status, or renewal rates. I'll give you instant insights from your live data.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-prompt-zone">
+    <div class="ai-prompt-wrap">
+      <textarea class="ai-prompt-input" id="aiPromptInput" rows="2" placeholder="Ask anything about this renewal batch…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();aiSend();}"></textarea>
+      <div class="ai-prompt-footer">
+        <span style="font-size:10px;color:#b9c1c5">↵ Send · Shift+↵ New line</span>
+        <button class="ai-send-btn" onclick="aiSend()">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Send
+        </button>
+      </div>
+    </div>
+    <div class="ai-prompt-hint">AI synthesises from live policy data · RNW-2025-004</div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="overlay" id="rejectModal">
+  <div class="modal"><div class="m-hd"><span class="m-title">Reject Policy from Renewal</span><button class="m-close" onclick="hideModal('rejectModal')">×</button></div><div class="m-body"><div class="warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#856404" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>This policy will be excluded. No renewal notice will be sent to the insured.</div><div class="fgrp" style="margin-bottom:14px"><label>Policy ID</label><input class="fi" value="PLY-10001" disabled/></div><div class="fgrp" style="margin-bottom:14px"><label>Rejection Reason <span class="r">*</span></label><select class="fsel"><option value="">Select reason</option><option>High claim history</option><option>Outstanding payment</option><option>Fraud / AML risk</option><option>Underwriting risk too high</option><option>Other</option></select></div><div class="fgrp"><label>Comments</label><textarea class="fta" placeholder="Add any additional notes..."></textarea></div></div><div class="m-ft"><button class="btn btn-outline" onclick="hideModal('rejectModal')">Cancel</button><button class="btn btn-danger" onclick="hideModal('rejectModal')">Confirm Rejection</button></div></div>
+</div>
+<div class="overlay" id="reinstateModal">
+  <div class="modal"><div class="m-hd"><span class="m-title">Reinstate Policy</span><button class="m-close" onclick="hideModal('reinstateModal')">×</button></div><div class="m-body"><p style="font-size:13px;color:#231f20;margin-bottom:16px">Reinstating <strong>PLY-10003</strong> will include it back in the renewal batch.</p><div class="fgrp"><label>Reason for Reinstatement</label><textarea class="fta" placeholder="Provide reason..."></textarea></div></div><div class="m-ft"><button class="btn btn-outline" onclick="hideModal('reinstateModal')">Cancel</button><button class="btn btn-green" onclick="hideModal('reinstateModal')">Reinstate Policy</button></div></div>
+</div>
+<div class="overlay" id="sendModal">
+  <div class="modal"><div class="m-hd"><span class="m-title">Confirm — Send Renewal Notices</span><button class="m-close" onclick="hideModal('sendModal')">×</button></div><div class="m-body"><p style="font-size:13px;color:#231f20;margin-bottom:16px">You are about to send renewal notices to <strong>218 insured parties</strong>. This action cannot be undone.</p><div style="background:#f8f8f8;border-radius:8px;padding:14px;font-size:13px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between"><span style="color:#7b959c">Send via</span><strong>Email + Portal</strong></div><div style="display:flex;justify-content:space-between"><span style="color:#7b959c">Notices to send</span><strong>218</strong></div><div style="display:flex;justify-content:space-between"><span style="color:#7b959c">Excluded (rejected)</span><strong>2</strong></div><div style="display:flex;justify-content:space-between"><span style="color:#7b959c">Confirm by</span><strong>15 Mar 2026</strong></div></div></div><div class="m-ft"><button class="btn btn-outline" onclick="hideModal('sendModal')">Cancel</button><button class="btn btn-primary" onclick="hideModal('sendModal');goStep(6)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Confirm &amp; Send</button></div></div>
+</div>
+
+<!-- STATUS BAR -->
+<div class="statusbar">
+  <span class="status-live"><div class="sdot"></div>Connected to Policy Engine</span>
+  <span>·</span><span>RNW-2025-004 · Health Insurance · Mar 2026</span>
+  <span>·</span><span id="statusTime">Synced just now</span>
+  <span style="margin-left:auto;color:rgba(255,255,255,.2)">NEXT-GEN Pysurance · Renewal Module v2.1</span>
+</div>
+
+<script>
+/* ════ WIZARD STATE ════ */
+let currentStep = 1;
+const totalSteps = 6;
+let aiOpen = false;
+
+/* ════ SCREEN NAV ════ */
+function goListing(){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-listing').classList.add('active');
+}
+
+function goWizard(mode,startAt){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-wizard').classList.add('active');
+  if(mode==='new'){
+    currentStep=1;
+    document.getElementById('wiz-bc').textContent='New Renewal Batch';
+    document.getElementById('wiz-batch-id').textContent='New Batch';
+    document.getElementById('wiz-batch-meta').textContent='Configure and submit';
+    for(let i=1;i<=totalSteps;i++) setStepStyle(i,i===1?'cur':'todo');
+    goStep(1);
+  } else {
+    document.getElementById('wiz-bc').textContent='RNW-2025-004';
+    document.getElementById('wiz-batch-id').textContent='RNW-2025-004';
+    document.getElementById('wiz-batch-meta').textContent='Health Insurance · Mar 2026';
+    let step=startAt==='completed'?6:startAt==='notices'?6:startAt==='review'?4:1;
+    for(let i=1;i<=totalSteps;i++){
+      if(i<step)setStepStyle(i,'done');
+      else if(i===step)setStepStyle(i,'cur');
+      else setStepStyle(i,'todo');
+    }
+    currentStep=step;
+    goStep(step);
+  }
+}
+
+function setStepStyle(n,type){
+  const sn=document.getElementById('sn-'+n);
+  const st=document.getElementById('stp-'+n);
+  sn.className='snum '+type;
+  st.className='step'+(type==='done'?' done-step':'')+(type==='cur'?' active':'');
+  sn.textContent=type==='done'?'✓':n;
+}
+
+function goStep(n){
+  currentStep=n;
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('sp-'+n).classList.add('active');
+  for(let i=1;i<=totalSteps;i++){
+    const sn=document.getElementById('sn-'+i);
+    const st=document.getElementById('stp-'+i);
+    if(i<n){sn.className='snum done';sn.textContent='✓';st.className='step done-step';}
+    else if(i===n){sn.className='snum cur';sn.textContent=i;st.className='step active';}
+    else{sn.className='snum todo';sn.textContent=i;st.className='step';}
+  }
+  const btnPrev=document.getElementById('btn-prev');
+  const btnNext=document.getElementById('btn-next');
+  btnPrev.style.display=n>1?'inline-flex':'none';
+  if(n===4){btnNext.textContent='Approve & Proceed →';btnNext.onclick=nextStep;}
+  else if(n===5){btnNext.textContent='Send Notices →';btnNext.onclick=()=>showModal('sendModal');}
+  else if(n===6){btnNext.textContent='Mark as Complete';btnNext.onclick=()=>alert('Batch marked as complete!');}
+  else{btnNext.textContent='Submit & Continue →';btnNext.onclick=nextStep;}
+  // Update AI context
+  updateAIContext(n);
+}
+
+function nextStep(){if(currentStep<totalSteps)goStep(currentStep+1);}
+function prevStep(){if(currentStep>1)goStep(currentStep-1);}
+function showModal(id){document.getElementById(id).classList.add('open');}
+function hideModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});});
+
+function switchTab(el,id){
+  const parent=el.closest('.tabs');
+  parent.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const content=el.closest('.card')||el.closest('.step-panel')||el.parentElement.parentElement;
+  content.querySelectorAll('.tc').forEach(c=>c.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(target)target.classList.add('active');
+}
+
+/* ════ AI PANEL ════ */
+const AI_CONTEXT = {
+  1:{
+    label:'Step 1 · Bulk Processing',
+    ctx:'Context: Bulk Processing — configure your renewal batch',
+    suggestions:[
+      'How many policies are eligible for March 2026 renewal?',
+      'What is the GWP estimate for this renewal run?',
+      'Show policy count by product type expiring next quarter'
+    ]
+  },
+  2:{
+    label:'Step 2 · Premium Calculation',
+    ctx:'Context: Premium Calculation — review new premium results',
+    suggestions:[
+      'Which policies have the highest premium increase in this batch?',
+      'Summarise the premium change distribution across 220 policies',
+      'Are any policies showing >10% premium increase?'
+    ]
+  },
+  3:{
+    label:'Step 3 · AML & Validation',
+    ctx:'Context: AML & Validation — review flags and failures',
+    suggestions:[
+      'Summarise AML findings for this batch',
+      'Why is PLY-10005 (Vikram Singh) flagged high risk?',
+      'What is the overall validation pass rate for RNW-2025-004?'
+    ]
+  },
+  4:{
+    label:'Step 4 · Review & Reject',
+    ctx:'Context: Review & Reject — approve or reject policies',
+    suggestions:[
+      'Show me the rejection summary for this batch',
+      'How does this rejection rate compare to last batch?',
+      'What are the top reasons for rejection across all batches?'
+    ]
+  },
+  5:{
+    label:'Step 5 · Renewal Notices',
+    ctx:'Context: Renewal Notices — preview and send to 218 parties',
+    suggestions:[
+      'How many notices are ready to send?',
+      'Show notice delivery breakdown by channel (email vs portal)',
+      'Which brokers need manual outreach for their clients?'
+    ]
+  },
+  6:{
+    label:'Step 6 · Confirmation Tracking',
+    ctx:'Context: Confirmation Tracking — monitor responses',
+    suggestions:[
+      'What is the current renewal confirmation rate?',
+      'Which policies are still awaiting response — prioritise by premium?',
+      'How does this renewal rate compare to RNW-2025-001?'
+    ]
+  }
+};
+
+const AI_RESPONSES = {
+  'how many policies are eligible for march 2026 renewal':`
+    <div class="ai-tag"><div class="ai-tag-dot"></div>Bulk Processing · Policy Count</div>
+    <p>Eligible policies identified for <strong>March 2026</strong> renewal run:</p>
+    <div class="mini-metrics">
+      <div class="mini-metric"><div class="mm-label">Total Eligible</div><div class="mm-val">220</div><div class="mm-delta delta-up">↑ 12% vs Mar 2025</div></div>
+      <div class="mini-metric"><div class="mm-label">Product</div><div class="mm-val" style="font-size:13px">Health</div><div class="mm-delta" style="color:#7b959c">All policies</div></div>
+      <div class="mini-metric"><div class="mm-label">Expiry Date</div><div class="mm-val" style="font-size:13px">31 Mar</div><div class="mm-delta" style="color:#7b959c">2026</div></div>
+    </div>
+    <div class="conf-row"><span class="conf-lbl">Confidence</span><div class="conf-track"><div class="conf-fill" style="width:97%"></div></div><span class="conf-pct">97%</span></div>
+    <div class="src-row"><span class="src-tag">Policy Ledger</span><span class="src-tag">Expiry Engine</span></div>`,
+
+  'what is the gwp estimate for this renewal run':`
+    <div class="ai-tag"><div class="ai-tag-dot"></div>Premium Estimate · GWP</div>
+    <p>Estimated GWP for <strong>RNW-2025-004</strong> batch:</p>
+    <div class="mini-metrics">
+      <div class="mini-metric"><div class="mm-label">Est. GWP</div><div class="mm-val">₹28.4L</div><div class="mm-delta delta-up">↑ 5.4% avg increase</div></div>
+      <div class="mini-metric"><div class="mm-label">Previous GWP</div><div class="mm-val">₹26.9L</div><div class="mm-delta" style="color:#7b959c">Mar 2025</div></div>
+    </div>
+    <div class="conf-row"><span class="conf-lbl">Confidence</span><div class="conf-track"><div class="conf-fill" style="width:91%"></div></div><span class="conf-pct">91%</span></div>
+    <div class="src-row"><span class="src-tag">Premium Register</span><span class="src-tag">Rate Table Jan 2026</span></div>`,
+
+  'summarise aml findings for this batch':`
+    <div class="ai-tag"><div class="ai-tag-dot"></div>AML & Validation · Summary</div>
+    <p>AML &amp; validation results for <strong>RNW-2025-004</strong> (220 policies):</p>
+    <table class="mini-tbl">
+      <thead><tr><th>Check</th><th>Passed</th><th>Flagged</th><th>Failed</th></tr></thead>
+      <tbody>
+        <tr><td>AML Screening</td><td class="val-ok">217</td><td class="val-warn">2</td><td>—</td></tr>
+        <tr><td>Payment Status</td><td class="val-ok">219</td><td>—</td><td class="val-bad">1</td></tr>
+        <tr><td>Data Validity</td><td class="val-ok">220</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:#856404;margin-top:6px">⚠ PLY-10005 (Vikram Singh) carries a High AML risk — sanctions list match pending review.</p>
+    <div class="conf-row"><span class="conf-lbl">Confidence</span><div class="conf-track"><div class="conf-fill" style="width:95%"></div></div><span class="conf-pct">95%</span></div>
+    <div class="src-row"><span class="src-tag">AML Engine</span><span class="src-tag">Payment Ledger</span></div>`,
+
+  'show me the rejection summary for this batch':`
+    <div class="ai-tag"><div class="ai-tag-dot"></div>Review & Reject · Summary</div>
+    <p>Rejection summary for <strong>RNW-2025-004</strong>:</p>
+    <div class="mini-metrics">
+      <div class="mini-metric"><div class="mm-label">Approved</div><div class="mm-val val-ok">218</div><div class="mm-delta delta-up">99.1% approval rate</div></div>
+      <div class="mini-metric"><div class="mm-label">Rejected</div><div class="mm-val val-bad">2</div><div class="mm-delta delta-dn">0.9% rejection rate</div></div>
+    </div>
+    <table class="mini-tbl">
+      <thead><tr><th>Policy</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr><td>PLY-10003</td><td>High claim history</td></tr>
+        <tr><td>PLY-10006</td><td>Outstanding payment ₹4,200</td></tr>
+      </tbody>
+    </table>
+    <div class="conf-row"><span class="conf-lbl">Confidence</span><div class="conf-track"><div class="conf-fill" style="width:99%"></div></div><span class="conf-pct">99%</span></div>
+    <div class="src-row"><span class="src-tag">Review Log</span><span class="src-tag">AML Register</span></div>`,
+
+  'what is the current renewal confirmation rate':`
+    <div class="ai-tag"><div class="ai-tag-dot"></div>Confirmation Tracking · Rate</div>
+    <p>Renewal confirmation status for <strong>RNW-2025-004</strong> as of today:</p>
+    <div class="mini-metrics">
+      <div class="mini-metric"><div class="mm-label">Confirmed</div><div class="mm-val val-ok">142</div><div class="mm-delta delta-up">65% rate</div></div>
+      <div class="mini-metric"><div class="mm-label">Declined</div><div class="mm-val val-bad">18</div><div class="mm-delta delta-dn">8.3%</div></div>
+      <div class="mini-metric"><div class="mm-label">Awaiting</div><div class="mm-val delta-mid">58</div><div class="mm-delta delta-mid">26.6%</div></div>
+    </div>
+    <p style="font-size:12px;color:#7b959c;margin-top:6px">Target renewal rate: 82%. Current gap: <span style="color:#f24456;font-weight:600">17%</span>. Consider follow-up outreach for the 58 awaiting policies.</p>
+    <div class="conf-row"><span class="conf-lbl">Confidence</span><div class="conf-track"><div class="conf-fill" style="width:98%"></div></div><span class="conf-pct">98%</span></div>
+    <div class="src-row"><span class="src-tag">Confirmation Log</span><span class="src-tag">Portal Responses</span></div>`,
+
+  'which policies have the highest premium increase in this batch':`
+    <div class="ai-tag"><div class="ai-tag-dot"></div>Premium Calculation · Top Increases</div>
+    <p>Top premium increases in <strong>RNW-2025-004</strong>:</p>
+    <table class="mini-tbl">
+      <thead><tr><th>Policy</th><th>Insured</th><th>Change</th><th>%</th></tr></thead>
+      <tbody>
+        <tr><td>PLY-10002</td><td>Anita Sharma</td><td>+₹ 500</td><td class="val-warn">+6.1%</td></tr>
+        <tr><td>PLY-10001</td><td>Rajesh Kumar</td><td>+₹ 700</td><td class="val-warn">+5.6%</td></tr>
+        <tr><td>PLY-10004</td><td>Priya Nair</td><td>+₹ 800</td><td class="val-warn">+5.1%</td></tr>
+        <tr><td>PLY-10003</td><td>Mohan Das</td><td>+₹ 1,100</td><td class="val-warn">+5.0%</td></tr>
+        <tr><td>PLY-10005</td><td>Vikram Singh</td><td>+₹ 1,575</td><td class="val-warn">+5.0%</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:#7b959c;margin-top:6px">All increases within expected range (5–6.1%). No outliers above 10%.</p>
+    <div class="conf-row"><span class="conf-lbl">Confidence</span><div class="conf-track"><div class="conf-fill" style="width:94%"></div></div><span class="conf-pct">94%</span></div>
+    <div class="src-row"><span class="src-tag">Premium Register</span><span class="src-tag">Rate Table Jan 2026</span></div>`
+};
+
+function updateAIContext(step){
+  const ctx=AI_CONTEXT[step];
+  if(!ctx)return;
+  document.getElementById('aiPanelSub').textContent=ctx.label;
+  document.getElementById('aiCtxText').textContent=ctx.ctx;
+  const sugBox=document.getElementById('aiSuggestions');
+  sugBox.innerHTML='<div class="ai-sug-label">Suggested for this step</div>'+
+    ctx.suggestions.map(s=>`<div class="ai-sug" onclick="aiAskDirect('${s.replace(/'/g,"\\'")}')"><span class="ai-sug-arrow">↗</span>${s}</div>`).join('');
+}
+
+function toggleAI(){
+  aiOpen=!aiOpen;
+  document.getElementById('aiPanel').classList.toggle('open',aiOpen);
+  document.getElementById('aiHdrBtn').classList.toggle('on',aiOpen);
+  document.getElementById('aiSidebarBtn').classList.toggle('on',aiOpen);
+  if(aiOpen) updateAIContext(currentStep);
+}
+
+function aiAskDirect(text){
+  document.getElementById('aiPromptInput').value=text;
+  aiSend();
+}
+
+function aiSend(){
+  const input=document.getElementById('aiPromptInput');
+  const text=input.value.trim();
+  if(!text)return;
+  input.value='';
+  // Add user bubble
+  const convo=document.getElementById('aiConvo');
+  convo.innerHTML+=`<div class="ai-msg-user"><div class="bubble">${esc(text)}</div></div>`;
+  // Typing indicator
+  convo.innerHTML+=`<div class="ai-msg-ai" id="aiTyping"><div class="ai-av"><svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M7 1.5L11.5 10H2.5L7 1.5Z" fill="#2ed88e"/><path d="M4.5 7.5H9.5" stroke="#16303d" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ai-bubble-wrap"><div class="typing-dots"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div>`;
+  aiScroll();
+  setTimeout(()=>{
+    document.getElementById('aiTyping')?.remove();
+    const resp=buildAIResponse(text);
+    convo.innerHTML+=`<div class="ai-msg-ai"><div class="ai-av"><svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M7 1.5L11.5 10H2.5L7 1.5Z" fill="#2ed88e"/><path d="M4.5 7.5H9.5" stroke="#16303d" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="ai-bubble-wrap">${resp}</div></div>`;
+    aiScroll();
+  },800+Math.random()*400);
+}
+
+function buildAIResponse(text){
+  const q=text.toLowerCase();
+  for(const key of Object.keys(AI_RESPONSES)){
+    if(q.includes(key.split(' ').slice(0,4).join(' ')) || key.includes(q.split(' ').slice(0,4).join(' '))){
+      return AI_RESPONSES[key];
+    }
+  }
+  // fallback
+  return `<div class="ai-tag"><div class="ai-tag-dot"></div>AI Analysis · RNW-2025-004</div>
+    <p>Searched across the renewal batch for: <strong>${esc(text)}</strong></p>
+    <div class="mini-metrics">
+      <div class="mini-metric"><div class="mm-label">Batch</div><div class="mm-val" style="font-size:14px">RNW-004</div></div>
+      <div class="mini-metric"><div class="mm-label">Policies</div><div class="mm-val">220</div></div>
+      <div class="mini-metric"><div class="mm-label">Step</div><div class="mm-val" style="font-size:14px">${currentStep}/6</div></div>
+    </div>
+    <p style="margin-top:8px;font-size:12px;color:#7b959c">Try a more specific query — e.g. <em>"AML summary"</em>, <em>"premium increase"</em>, or <em>"confirmation rate"</em>.</p>
+    <div class="conf-row"><span class="conf-lbl">Confidence</span><div class="conf-track"><div class="conf-fill" style="width:55%"></div></div><span class="conf-pct">55%</span></div>`;
+}
+
+function aiScroll(){
+  const c=document.getElementById('aiConvo');
+  c.scrollTop=c.scrollHeight;
+}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ════ POLICY DETAIL ════ */
+let policyDiscounts = {};
+let polReturnStep = 4;
+let currentPolicyId = '';
+
+const POLICY_DB = {
+  'PLY-10001':{name:'Rajesh Kumar',product:'Health Insurance',si:'₹ 5,00,000',expiry:'31 Mar 2026',basePremium:13200},
+  'PLY-10002':{name:'Anita Sharma',product:'Health Insurance',si:'₹ 3,00,000',expiry:'31 Mar 2026',basePremium:8700},
+  'PLY-10003':{name:'Mohan Das',product:'Health Insurance',si:'₹ 8,00,000',expiry:'31 Mar 2026',basePremium:23100},
+  'PLY-10004':{name:'Priya Nair',product:'Health Insurance',si:'₹ 5,00,000',expiry:'31 Mar 2026',basePremium:16600},
+  'PLY-10005':{name:'Vikram Singh',product:'Health Insurance',si:'₹ 12,00,000',expiry:'31 Mar 2026',basePremium:33075},
+  'PLY-10006':{name:'Sunita Reddy',product:'Health Insurance',si:'₹ 3,00,000',expiry:'31 Mar 2026',basePremium:9870},
+};
+
+const DISC_LABELS={loyalty:'Loyalty Discount',special:'Special Promotional','no-claim':'No Claim Bonus',corporate:'Corporate Group'};
+
+function openPolicy(id){
+  currentPolicyId=id;
+  polReturnStep=currentStep;
+  const pol=POLICY_DB[id]||{name:id,product:'Health Insurance',si:'₹ 5,00,000',expiry:'31 Mar 2026',basePremium:13200};
+
+  // Update breadcrumb + banner
+  document.getElementById('pol-bc-id').textContent=id;
+  document.getElementById('pol-num').textContent=id;
+  document.getElementById('pol-insured').textContent=pol.name;
+  document.getElementById('pol-product').textContent=pol.product;
+  document.getElementById('pol-si').textContent=pol.si;
+  document.getElementById('pol-expiry').textContent=pol.expiry;
+  // History IDs
+  ['pol-hist-id','pol-hist-id2','pol-hist-id3'].forEach(hid=>{
+    const el=document.getElementById(hid);
+    if(el) el.textContent=id;
+  });
+  // Policyholder name
+  const phn=document.getElementById('pol-holder-name');
+  if(phn) phn.value=pol.name;
+
+  refreshPolicyScreen(id);
+
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-policy').classList.add('active');
+}
+
+function refreshPolicyScreen(id){
+  const pol=POLICY_DB[id]||{basePremium:13200};
+  const disc=policyDiscounts[id];
+  const base=pol.basePremium;
+
+  // Sub-total always shows base
+  document.getElementById('pol-subtotal').textContent='₹ '+fmtINR(base);
+  document.getElementById('pol-total').textContent='₹ '+fmtINR(base);
+
+  if(disc){
+    const discAmt=Math.round(base*disc.pct/100);
+    const newTotal=base-discAmt;
+    // Show discount row
+    document.getElementById('pol-disc-row').style.display='';
+    document.getElementById('pol-disc-label').textContent=disc.label+' ('+disc.pct+'%)';
+    document.getElementById('pol-disc-amt').textContent='− ₹ '+fmtINR(discAmt);
+    document.getElementById('pol-total').textContent='₹ '+fmtINR(newTotal);
+    document.getElementById('pol-total').style.color='#2ed88e';
+    // Banner badge
+    document.getElementById('pol-disc-banner-badge').style.display='';
+    document.getElementById('pol-disc-banner-badge').textContent=disc.pct+'% Discount Applied ✓';
+    // Applied state panel
+    document.getElementById('pol-disc-form').style.display='none';
+    document.getElementById('pol-disc-applied').style.display='';
+    document.getElementById('pol-applied-pct').textContent=disc.pct+'%';
+    document.getElementById('pol-applied-label').textContent=disc.label+' Applied ✓';
+    document.getElementById('pol-applied-saving').textContent='Saving ₹ '+fmtINR(discAmt)+' · New premium ₹ '+fmtINR(newTotal);
+  } else {
+    document.getElementById('pol-disc-row').style.display='none';
+    document.getElementById('pol-total').style.color='#2ed88e';
+    document.getElementById('pol-disc-banner-badge').style.display='none';
+    document.getElementById('pol-disc-form').style.display='';
+    document.getElementById('pol-disc-applied').style.display='none';
+  }
+}
+
+function applyDiscount(){
+  const typeEl=document.getElementById('pol-disc-type');
+  const pctEl=document.getElementById('pol-disc-pct');
+  const type=typeEl.value||'loyalty';
+  const pct=parseInt(pctEl.value)||15;
+  const label=DISC_LABELS[type]||'Discount';
+  policyDiscounts[currentPolicyId]={type,pct,label};
+  refreshPolicyScreen(currentPolicyId);
+}
+
+function removeDiscount(){
+  delete policyDiscounts[currentPolicyId];
+  // Reset form fields
+  document.getElementById('pol-disc-type').value='loyalty';
+  document.getElementById('pol-disc-pct').value='15';
+  refreshPolicyScreen(currentPolicyId);
+}
+
+function backToRenewal(){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-wizard').classList.add('active');
+  updateAIContext(polReturnStep);
+}
+
+function saveAndReturn(){
+  refreshAllPremiums();
+  // Toast
+  const t=document.createElement('div');
+  t.style.cssText='position:fixed;top:66px;right:24px;background:#2ed88e;color:#16303d;font-size:13px;font-weight:700;padding:11px 20px;border-radius:8px;z-index:600;box-shadow:0 4px 14px rgba(46,216,142,.35);display:flex;align-items:center;gap:8px;animation:fadeIn .2s ease;';
+  const discApplied=policyDiscounts[currentPolicyId];
+  t.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'+(discApplied?currentPolicyId+' · '+discApplied.pct+'% discount applied':'Changes saved · '+currentPolicyId);
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3200);
+  backToRenewal();
+}
+
+function refreshAllPremiums(){
+  Object.entries(POLICY_DB).forEach(([id,pol])=>{
+    const disc=policyDiscounts[id];
+    const premium=disc?Math.round(pol.basePremium*(1-disc.pct/100)):pol.basePremium;
+    const fmted='₹ '+fmtINR(premium);
+
+    // Update all [data-prem="id"] spans
+    document.querySelectorAll('[data-prem="'+id+'"]').forEach(el=>{
+      el.textContent=fmted;
+      el.style.color=disc?'#0a5c3a':'';
+      el.style.fontWeight=disc?'700':'';
+    });
+
+    // Discount badge next to premium
+    document.querySelectorAll('[data-discbadge="'+id+'"]').forEach(el=>{
+      if(disc){
+        el.textContent=' −'+disc.pct+'%';
+        el.style.cssText='font-size:10px;font-weight:700;background:#eafbf4;color:#0a5c3a;border:1px solid #2ed88e;border-radius:20px;padding:1px 7px;margin-left:5px;';
+      } else {
+        el.textContent='';
+        el.style.cssText='';
+      }
+    });
+  });
+
+  // Step 5 notice (PLY-10001 specific)
+  const d1=policyDiscounts['PLY-10001'];
+  const basePrem=POLICY_DB['PLY-10001'].basePremium; // 13200
+  const newPrem=d1?Math.round(basePrem*(1-d1.pct/100)):basePrem;
+  const newGst=Math.round(newPrem*0.18);
+  const newTotal=newPrem+newGst;
+  const eAP=document.getElementById('notice-annual-prem');
+  const eGST=document.getElementById('notice-gst');
+  const eTP=document.getElementById('notice-total-payable');
+  if(eAP) eAP.innerHTML=d1?`<strong style="color:#0a5c3a">₹ ${fmtINR(newPrem)}</strong> <span style="font-size:10px;background:#eafbf4;color:#0a5c3a;border:1px solid #2ed88e;border-radius:20px;padding:1px 7px;">−${d1.pct}% off</span>`:`<strong>₹ ${fmtINR(newPrem)}</strong>`;
+  if(eGST) eGST.textContent='₹ '+fmtINR(newGst);
+  if(eTP) eTP.innerHTML=`<strong${d1?' style="color:#0a5c3a"':''}>₹ ${fmtINR(newTotal)}</strong>`;
+}
+
+function fmtINR(n){
+  return n.toLocaleString('en-IN');
+}
+
+/* ════ STATUS TIME ════ */
+setInterval(()=>{
+  const el=document.getElementById('statusTime');
+  if(el) el.textContent='Synced '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+},60000);
+</script>
+</body>
+</html>
